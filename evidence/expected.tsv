@@ -1,0 +1,8 @@
+run	client	trust	selection	kex	hostkey	match_visible
+run01	freebsd	hybrid	forced	mlkem768x25519-sha256	ssh-mldsa44-ed25519	yes
+run02	freebsd	hybrid	forced	mlkem768x25519-sha256	ssh-mldsa44-ed25519	yes
+run03	freebsd	all	default	mlkem768x25519-sha256	ssh-ed25519	yes
+run04	freebsd	hybrid	default	mlkem768x25519-sha256	ssh-mldsa44-ed25519	yes
+run05	freebsd	classical	default	mlkem768x25519-sha256	ssh-ed25519	yes
+run06	freebsd	hybrid	default	mlkem768x25519-sha256	ssh-mldsa44-ed25519	not_shown
+run07	linux	classical	default	sntrup761x25519-sha512@openssh.com	ssh-ed25519	yes

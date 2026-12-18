@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.log
+*.pem
+*.key
+*.pub
+known_hosts*
+private/
+raw/
+captures/
+.env
+id_*

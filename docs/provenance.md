@@ -1,0 +1,19 @@
+# Evidence provenance
+
+Date reported: 2026-12-18. Source: operator-supplied terminal transcripts in the research conversation. Runs 01–06 were extracted from the final cumulative FreeBSD transcript; Run 07 was transcribed from the Linux terminal output. Run 04 also includes the later diagnostic excerpt showing the ordering of host-key algorithms. Run 06's supplied comparison does not include the explicit host-key fingerprint or match line; these are not fabricated. Repeated shell transcripts are not counted as extra runs.
+
+Redactions: user names, endpoint identifiers and host-key fingerprints were replaced with bracketed labels; grep filename prefixes were removed. Shell prompts and unrelated output were excluded. The public excerpts are not byte-identical to the original logs, and the public SHA-256 manifest covers only the public evidence files. An excerpt cannot establish that an omitted event never occurred.
+
+Private original paths on the operator's systems: `/root/vtr-pre-15.2/`, `/root/vtr-post-15.2/`, `~/vtr-pqc-linux/`. The original logs and keys are NOT included. The reported Linux manifest check passed 7/7 and the run07 log had one NEWKEYS reception. The operator subsequently supplied the final FreeBSD manifest and a successful comparison of all 16 listed hashes, plus exactly one NEWKEYS reception in each of the six original logs. These are operator-reported local checks, not independent attestation. Do not regenerate a manifest over changed originals and treat it as proof of prior integrity.
+
+FreeBSD: 15.2-RELEASE, OpenSSH 10.6p2, OpenSSL 3.5.9 (operator-reported versions). Linux: OpenSSH_9.6p1 Ubuntu-3ubuntu13.18, OpenSSL 3.0.13. Run 07 used a Tailscale address; the SSH negotiation is distinct from Tailscale's cryptography. Runs 01–06 used IPv4 loopback. Local version strings are operator-reported; official release metadata was subsequently checked (see review revision 2 below).
+
+Run01 used the forced algorithms, BatchMode and a dedicated user trust file, but did not explicitly disable global known_hosts or user authentication attempts. Runs02–07 used GlobalKnownHostsFile=/dev/null and PreferredAuthentications=none. Do not describe all seven runs as identical controlled trials. Run03 used all available host public keys, run04/06 hybrid only, run05 classical only. Trust files were constructed experimentally; a historical upgrade of an actual client's trust state was not measured.
+
+## Review revision 2
+
+The evidence files, expected algorithm matrix and their public hashes have not been modified. Reference release information was checked against the official announcements and release notes on 2026-12-18; see [environment](environment.md) for the distinction between reported installed versions and the observed server banner. No additional SSH experiment was performed for this revision. At review revision 2 the FreeBSD original evidence check and independent reproduction remained open. The former was subsequently closed as described above; independent reproduction remains open.
+
+## Publication candidate v0.1.0 — 2026-12-18
+
+A separate capture-tool smoke test on FreeBSD 15.2 using Python 3.12 as an unprivileged user selected `mlkem768x25519-sha256` and `ssh-mldsa44-ed25519` without explicit algorithm forcing. The trusted host key matched, NEWKEYS was sent and received once, and user authentication was rejected (SSH exit 255). The operator verified all nine generated artifact hashes and reviewed the command metadata: strict host verification enabled, trust updates disabled, no requested user authentication methods, and no identity agent. This is a functional tool check, not an eighth exploratory run or confirmatory datum. Its original metadata and logs are private. Local timestamps and hashes do not provide an external time anchor.

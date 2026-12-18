@@ -1,0 +1,11 @@
+=== Post-Quantum Migration Assurance in OpenSSH
+
+Vector Telemetry Research (VTR) initiated an independent exploratory study of operational post-quantum migration assurance following an upgrade to FreeBSD 15.2-RELEASE, which includes OpenSSH 10.6p2 and automatic generation of composite ML-DSA-44/Ed25519 host keys.
+
+Six loopback experiments and one Linux-to-FreeBSD connection completed SSH transport key exchange. On FreeBSD, `mlkem768x25519-sha256` and `ssh-mldsa44-ed25519` were negotiated simultaneously. Controlled client trust stores produced a reversible A–B–A sequence of hybrid, classical (`ssh-ed25519`) and hybrid server authentication with unchanged server offers. This is consistent with the documented host-key preference behavior in `ssh_config(5)`. A Linux client running OpenSSH 9.6p1 (Ubuntu-3ubuntu13.18) negotiated `sntrup761x25519-sha512@openssh.com` and classical Ed25519 authentication.
+
+All seven connections negotiated hybrid key exchange, intended to address retrospective confidentiality threats; the selected host signatures differed. These exploratory observations characterize documented behavior rather than identify a new vulnerability. User authentication was rejected; no authenticated user session or independent replication is claimed.
+
+Future work includes independent reproduction under a frozen protocol and evaluation of OpenSSH's existing `UpdateHostKeys` mechanism, distinguishing the acquisition of additional host keys from their subsequent selection. Reviewed excerpts and reproducibility tooling are being prepared for public release. Local integrity checks passed on both source systems, and the capture tool passed a separate unprivileged FreeBSD smoke test.
+
+// DRAFT: insert actual public repository URL and author-approved contact before submission.

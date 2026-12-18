@@ -1,0 +1,10 @@
+debug1: kex: algorithm: mlkem768x25519-sha256
+debug1: kex: host key algorithm: ssh-mldsa44-ed25519
+debug1: Server host key: ssh-mldsa44-ed25519 SHA256:[REDACTED]
+debug1: Host '[LOOPBACK]' is known and matches the MLDSA44-ED25519 host key.
+debug2: Fssh_ssh_set_newkeys: mode 1
+debug1: SSH2_MSG_NEWKEYS sent
+debug1: expecting SSH2_MSG_NEWKEYS
+debug1: SSH2_MSG_NEWKEYS received
+debug2: Fssh_ssh_set_newkeys: mode 0
+[USER]@[LOOPBACK]: Permission denied (publickey,keyboard-interactive).
